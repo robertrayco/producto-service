@@ -1,0 +1,27 @@
+version: '3.9'
+services:
+  producto-service:
+    build: ./docker
+    container_name: producto-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_R2DBC_URL: r2dbc:mysql://mysql:3306/productoserviceDB
+      SPRING_R2DBC_USERNAME: root
+      SPRING_R2DBC_PASSWORD: Admin123
+      SPRING_FLYWAY_ENABLED: "false"
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_DATABASE: productoserviceDB
+      MYSQL_USER: root
+      MYSQL_PASSWORD: Admin123
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/schema.sql:/docker-entrypoint-initdb.d/schema.sql

@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: producto-service
+
+# ========= CONFIGURACIÓN R2DBC - MySQL ===========
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/productoserviceDB
+    username: root
+    password: Admin123
+    pool:
+      initial-size: 10
+      max-size: 20
+      max-idle-time: 30m
+
+  # =============== CONFIGURACIÓN JPA/HIBERNATE ===============
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# =========== PUERTO DE LA APLICACIÓN ===========
+server:
+  port: 8086
+  servlet:
+    context-path: /api
+
+# =========== CONFIGURACIÓN LOGGING ============
+logging:
+  level:
+    root: INFO
+    com.rrayco.producto_service: DEBUG
+    org.springframework.r2dbc: DEBUG
