@@ -3,11 +3,13 @@ package com.rrayco.producto_service.service;
 import com.rrayco.producto_service.exception.ProductoNotFoundException;
 import com.rrayco.producto_service.model.Producto;
 import com.rrayco.producto_service.repository.ProductoRepository;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.util.Optional;
 
+@Service
 public class ProductoService {
 
     private final ProductoRepository productoRepository;

@@ -1,6 +1,3 @@
-CREATE DATABASE productoserviceDB;
-USE productoserviceDB;
-
 CREATE TABLE productos (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,

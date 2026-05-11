@@ -64,10 +64,12 @@ open target/site/jacoco/index.html
 curl -X POST http://localhost:8086/productos \
 -H "Content-Type: application/json" \
 -d '{
-  "nombre": "Seguro de Auto",
-  "descripcion": "Cobertura completa para tu vehículo",     
-  "precio": 500.00,
-    "tipo": "AUTO"
+    "nombre": "Seguro de Auto",
+    "descripcion": "Cobertura completa para tu vehículo",     
+    "tipoProducto":"SEGURO_AUTO",
+    "prima": 10000.00,
+    "cobertura":"8000.00",
+    "vigenciaMeses": 18
 }'
 ```
 
@@ -83,12 +85,14 @@ curl -X GET http://localhost:8086/productos/{id}
 ```bash
 curl -X PUT http://localhost:8086/productos/{id} \
 -H "Content-Type: application/json" \
--d '{
-    "nombre": "Seguro de Auto Plus",
-    
-    "descripcion": "Cobertura completa para tu vehículo con asistencia en carretera",
-    "precio": 600.00,
-    "tipo": "AUTO"
+-d '{ 
+      "id":"1"
+      "nombre": "Seguro de Auto",
+      "descripcion": "Cobertura completa para tu vehículo",     
+      "tipoProducto":"SEGURO_AUTO",
+      "prima": 18000.00,
+      "cobertura":10000.00,
+      "vigenciaMeses": 18
 }'
 ```
 ### Eliminar un producto de seguro:
