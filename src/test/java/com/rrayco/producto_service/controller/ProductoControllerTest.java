@@ -5,23 +5,22 @@ import com.rrayco.producto_service.model.TipoProducto;
 import com.rrayco.producto_service.service.ProductoService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.springframework.boot.test.autoconfigure.web.reactive.WebFluxTest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-@WebFluxTest(controllers = ProductoController.class)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class ProductoControllerTest {
 
     @MockBean
     private ProductoService productoService;
 
-    private final WebTestClient webTestClient;
+    @Autowired
+    private WebTestClient webTestClient;
 
-    ProductoControllerTest(WebTestClient webTestClient) {
-        this.webTestClient = webTestClient;
-    }
 
     @Test
     void crearProductoDebeRetornar200() {
